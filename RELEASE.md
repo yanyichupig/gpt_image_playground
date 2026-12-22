@@ -1,29 +1,27 @@
-## v0.10.3（2026-12-17）
+## v0.10.7（2026-12-22）
 
-### 新增
+### 变更
 
-- Seedream 5.5 放开总像素上限至 8,294,400（1:1 最高 2880×2880，16:9 最高 3840×2160），并在尺寸选择中新增 4K 快捷档位；选择具体比例时按对应像素宽高发送，自动比例模式下因上游接口不支持 4K 档位而置灰提示，切回自动比例时自动回退至 2K。
-- 「sub2api（异步）」新增支持 Grok 图像模型（如 Grok Imagine Image 2.0），文生图与参考图编辑均通过异步 JSON 接口提交，支持比例、分辨率与质量参数，默认以 JPEG 输出，并在开启本地透明背景时自动读取原图后输出 PNG。
-- 网页版新增 `/en/` 英文静态入口，并补全中英文页面的 SEO 元数据、社交分享预览图、`robots.txt` 与站点地图；语言设为自动时，访问 `/en/` 默认以英文界面加载。
+- 统一全站提示气泡交互规范：有主操作的按钮、链接与卡片内文本保持悬停或触屏长按查看提示；说明图标、实际参数徽章、解释禁用原因的控件以及无点击操作的静态截断文本统一支持点击与长按展开，长按触发时长统一为 500ms。
+- 统一底层提示气泡实现并移除旧的输入栏提示封装，同时为更新弹窗的状态文字补充截断气泡提示。
 
 ### 修复
 
-- 修复触屏设备上轻点尺寸弹窗中的禁用按钮时，提示气泡容易立即消失且关闭后状态未重置的问题。
-- 修复 Seedream 模式下通过 CLI 仅修改 `aspect_ratio` 时未同步更新已保存 `size` 的问题。
-- 修复获取模型列表时未按当前环境代理状态与供应商代理能力统一判断，导致部分配置下误走或绕过 `/api-proxy/` 代理的问题。
+- 修复输入栏禁用提交按钮、添加图片、清空提示词与展开输入框按钮缺少触屏查看提示或键盘聚焦支持的问题。
+- 修复输入栏参数提示、实际参数徽章与尺寸修正图标在点击外部关闭气泡后，再次点击无法重新弹出的问题。
+- 修复尺寸弹窗的禁用选项在触屏滑动松手时误弹提示，以及任务卡片内点击实际参数徽章会误打开详情弹窗的问题。
 
 ---
 
-## v0.10.3 (2026-12-17)
+## v0.10.7 (2026-12-22)
 
-### Added
+### Changed
 
-- Raised the Seedream 5.5 total pixel limit to 8,294,400 (up to 2880×2880 at 1:1 and 3840×2160 at 16:9) and added a 4K resolution tier in the size picker; selecting a specific aspect ratio sends the computed pixel dimensions, while auto aspect ratio disables 4K with a tooltip and falls back to 2K when switching back.
-- Added Grok image model support (such as Grok Imagine Image 2.0) to “sub2api (async)”, submitting both generation and reference-image edits via async JSON requests with aspect ratio, resolution, and quality parameters, outputting JPEG by default and decoding the source image before saving PNG when local transparent background is enabled.
-- Added a dedicated `/en/` English web entry point along with bilingual SEO metadata, social preview images, `robots.txt`, and a sitemap; when language is set to auto, visiting `/en/` loads the interface in English by default.
+- Unified tooltip interaction across the app: controls with primary actions keep hover and touch long-press tooltips, while info icons, actual-value badges, disabled controls explaining why they are unavailable, and static non-clickable truncated text support both click/tap and long-press, with a consistent 500ms long-press delay.
+- Consolidated underlying tooltip logic and removed legacy input-bar tooltip wrappers, and replaced the native `title` attribute on the update modal status label with the shared truncated-text tooltip.
 
 ### Fixed
 
-- Fixed an issue on touch devices where tapping a disabled button in the size picker could dismiss its tooltip immediately or fail to reset tooltip state after closing.
-- Fixed an issue where updating only `aspect_ratio` for Seedream via the CLI did not sync the saved `size` parameter.
-- Fixed an issue where fetching model lists did not consistently respect environment proxy availability, locked proxy settings, or provider proxy support, which could misroute or bypass `/api-proxy/`.
+- Fixed the disabled submit button, add-image button, clear-prompt button, and expand-input button in the input bar missing touch or keyboard focus tooltip support.
+- Fixed tooltips on input parameter hints, actual-value badges, and the clamped-size info icon failing to reopen after being dismissed by clicking or tapping outside.
+- Fixed disabled options in the size picker falsely showing tooltips after scrolling on touch screens, and fixed clicking an actual-value badge on a task card unintentionally opening the task detail modal.
